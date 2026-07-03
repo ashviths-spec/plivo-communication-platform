@@ -53,6 +53,8 @@ app = Flask(__name__)
 def _dial_xml(destination):
     """Bridge the caller to `destination`, masking both real numbers behind
     PLIVO_FROM_NUMBER as the caller ID."""
+    # Map values are normalized (no leading +); restore E.164 form for dialing.
+    dial_to = "+" + _normalize(destination)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>'
         "<Response>"
@@ -60,7 +62,7 @@ def _dial_xml(destination):
         "<Number>{destination}</Number>"
         "</Dial>"
         "</Response>"
-    ).format(caller_id=PLIVO_FROM_NUMBER, destination=destination)
+    ).format(caller_id=PLIVO_FROM_NUMBER, destination=dial_to)
 
 
 def _not_recognized_xml():
