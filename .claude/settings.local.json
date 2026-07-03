@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m py_compile app.py)",
+      "Bash(python3 -c \"import flask, plivo, dotenv\")",
+      "Bash(python3 -c \"from plivo.exceptions import PlivoRestError, ResourceNotFoundError; print\\('ok'\\)\")",
+      "Bash(python3 -c \"import plivo; print\\(plivo.__version__\\)\")",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}
