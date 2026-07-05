@@ -7,7 +7,9 @@
       "Bash(python3 -c \"import plivo; print\\(plivo.__version__\\)\")",
       "Bash(python3 -c ' *)",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(python -m py_compile app.py)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app.py'\\).read\\(\\)\\); print\\('parse OK'\\)\")"
     ]
   }
 }
