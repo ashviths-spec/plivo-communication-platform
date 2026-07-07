@@ -1,0 +1,3 @@
+Flask>=2.3
+plivo>=4.50.0
+python-dotenv>=1.0.0
