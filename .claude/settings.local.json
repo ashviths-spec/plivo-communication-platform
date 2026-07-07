@@ -10,7 +10,19 @@
       "Bash(git commit -m ' *)",
       "Bash(python -m py_compile app.py)",
       "Bash(python -c \"import ast; ast.parse\\(open\\('app.py'\\).read\\(\\)\\); print\\('parse OK'\\)\")",
-      "Bash(python3 -c \"import app; print\\('app_uuid loaded:', app.PLIVO_VERIFY_APP_UUID\\)\")"
+      "Bash(python3 -c \"import app; print\\('app_uuid loaded:', app.PLIVO_VERIFY_APP_UUID\\)\")",
+      "Bash(python3 -c \"import flask_sock; print\\('flask_sock OK', flask_sock.__version__ if hasattr\\(flask_sock,'__version__'\\) else ''\\)\")",
+      "Bash(python3 -c \"import simple_websocket; print\\('simple_websocket OK'\\)\")",
+      "Bash(python3 -c \"import websockets; print\\('websockets OK'\\)\")",
+      "Bash(python3 -m pip install --user --quiet flask-sock)",
+      "Bash(python3 -c \"import flask_sock, simple_websocket; print\\('flask_sock + simple_websocket OK'\\)\")",
+      "Read(//private/tmp/**)",
+      "Bash(curl -sS -o plivo.min.js \"https://cdn.plivo.com/sdk/browser/v2/plivo.min.js\")",
+      "Bash(node -e ' *)",
+      "Bash(grep -oE \"t\\\\.s=[0-9]+|s=[0-9]{2,4}\\\\\\)\" plivo.min.js)",
+      "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" \"https://cdn.plivo.com/sdk/browser/v2/plivo.min.js\")",
+      "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" \"https://cdn.plivo.com/sdk/browser/v2/plivobrowsersdk.min.js\")",
+      "Bash(git commit -q -m ' *)"
     ]
   }
 }
