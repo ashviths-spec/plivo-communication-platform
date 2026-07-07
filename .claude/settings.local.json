@@ -24,7 +24,8 @@
       "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" \"https://cdn.plivo.com/sdk/browser/v2/plivobrowsersdk.min.js\")",
       "Bash(git commit -q -m ' *)",
       "Bash(python3 -c \"import app\")",
-      "Bash(python3 *)"
+      "Bash(python3 *)",
+      "Bash(git restore *)"
     ]
   }
 }
