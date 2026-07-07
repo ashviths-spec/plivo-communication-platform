@@ -47,13 +47,22 @@ import plivo
 # Load the shared .env from the repo root (one level up from sms/).
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
+# India org (kept available for regions where the India org is the right sender).
 PLIVO_AUTH_ID = os.environ["PLIVO_AUTH_ID"]
 PLIVO_AUTH_TOKEN = os.environ["PLIVO_AUTH_TOKEN"]
 PLIVO_FROM_NUMBER = os.environ["PLIVO_FROM_NUMBER"]
 NGROK_HOST = os.environ["NGROK_HOST"].rstrip("/")  # e.g. "abcd-1234.ngrok-free.app"
 
+# US org — used to send to India without DLT registration. Sending goes through
+# this client with a US sender number.
+PLIVO_US_AUTH_ID = os.environ["PLIVO_US_AUTH_ID"]
+PLIVO_US_AUTH_TOKEN = os.environ["PLIVO_US_AUTH_TOKEN"]
+PLIVO_US_FROM_NUMBER = os.environ["PLIVO_US_FROM_NUMBER"]
+
 app = Flask(__name__)
+# India client kept available; US client is what the send endpoints now use.
 plivo_client = plivo.RestClient(PLIVO_AUTH_ID, PLIVO_AUTH_TOKEN)
+us_client = plivo.RestClient(PLIVO_US_AUTH_ID, PLIVO_US_AUTH_TOKEN)
 
 
 def _serialize(obj):
@@ -83,8 +92,8 @@ def send_sms():
     if not to_number or not message:
         return jsonify({"error": "to_number and message are required"}), 400
 
-    resp = plivo_client.messages.create(
-        src=PLIVO_FROM_NUMBER,
+    resp = us_client.messages.create(
+        src=PLIVO_US_FROM_NUMBER,
         dst=to_number,
         text=message,
         url=_base_url() + "/message_status",
@@ -111,8 +120,8 @@ def send_sms_bulk():
     if not dst:
         return jsonify({"error": "to_numbers contained no valid numbers"}), 400
 
-    resp = plivo_client.messages.create(
-        src=PLIVO_FROM_NUMBER,
+    resp = us_client.messages.create(
+        src=PLIVO_US_FROM_NUMBER,
         dst=dst,
         text=message,
         url=_base_url() + "/message_status",
@@ -124,7 +133,9 @@ def send_sms_bulk():
 @app.route("/messages", methods=["GET"])
 def list_messages():
     """List the 20 most recent messages on the account."""
-    resp = plivo_client.messages.list(limit=20)
+    # Query the US client — that's the org messages are sent from, so sent
+    # messages show up here.
+    resp = us_client.messages.list(limit=20)
     objects = getattr(resp, "objects", None)
     if objects is None and isinstance(resp, dict):
         objects = resp.get("objects", [])
@@ -135,7 +146,8 @@ def list_messages():
 @app.route("/message/<uuid>", methods=["GET"])
 def get_message(uuid):
     """Get details for one message by its message_uuid."""
-    resp = plivo_client.messages.get(uuid)
+    # Sent from the US org, so look it up there.
+    resp = us_client.messages.get(uuid)
     return jsonify(_serialize(resp)), 200
 
 
