@@ -22,7 +22,9 @@
       "Bash(grep -oE \"t\\\\.s=[0-9]+|s=[0-9]{2,4}\\\\\\)\" plivo.min.js)",
       "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" \"https://cdn.plivo.com/sdk/browser/v2/plivo.min.js\")",
       "Bash(curl -sS -o /dev/null -w \"%{http_code}\\\\n\" \"https://cdn.plivo.com/sdk/browser/v2/plivobrowsersdk.min.js\")",
-      "Bash(git commit -q -m ' *)"
+      "Bash(git commit -q -m ' *)",
+      "Bash(python3 -c \"import app\")",
+      "Bash(python3 *)"
     ]
   }
 }
