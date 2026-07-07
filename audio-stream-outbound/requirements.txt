@@ -1,0 +1,4 @@
+Flask>=2.3
+flask-sock>=0.7.0
+plivo>=4.50.0
+python-dotenv>=1.0.0
